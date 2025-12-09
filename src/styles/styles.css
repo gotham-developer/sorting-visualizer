@@ -1,0 +1,169 @@
+/* ============================================
+   GLOBAL VARIABLES
+   ============================================ */
+:root {
+  --bar-color: #0d6efd;
+  --bar-highlight-from: #6610f2;
+  --bar-highlight-to: #d63384;
+
+  --code-bg: #0f172a;
+  --code-text: #e5e7eb;
+}
+
+/* ============================================
+   GLOBAL BASE STYLES
+   ============================================ */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.app-shell {
+  background-color: #f8f9fa;
+}
+
+/* ============================================
+   VISUALIZER SHELL & BARS
+   ============================================ */
+
+.visualizer-card {
+  min-height: 260px;
+  /* Ensures consistent visualizer height */
+}
+
+.visualizer-shell {
+  height: 280px;
+  max-height: 50vh;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, #ffffff, #f1f3f5);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: stretch;
+}
+
+.visualizer-bars {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.visual-bar {
+  flex: 1;
+  background: var(--bar-color);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.12s ease-out, background 0.08s linear, transform 0.08s linear;
+}
+
+/* Highlight for swap/compare visualization */
+.visual-bar.bar-from {
+  background: var(--bar-highlight-from);
+  transform: translateY(-2px);
+}
+
+.visual-bar.bar-to {
+  background: var(--bar-highlight-to);
+  transform: translateY(-3px);
+}
+
+.visualizer-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+/* ============================================
+   CODE BLOCKS & SYNTAX HIGHLIGHT OVERRIDES
+   ============================================ */
+
+code {
+  white-space: pre !important;
+  /* Ensure code formatting integrity */
+}
+
+.token.operator,
+.token.punctuation {
+  background: transparent !important;
+  /* Remove highlight artifacts */
+  text-shadow: none !important;
+}
+
+code[class*='language-'],
+pre[class*='language-'] {
+  text-shadow: none !important;
+}
+
+pre code {
+  font-family: 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Dark theme for code container */
+.code-container {
+  max-height: 360px;
+  overflow: auto;
+  background-color: var(--code-bg);
+}
+
+.code-container pre {
+  color: var(--code-text);
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   COMPLEXITY TABLE
+   ============================================ */
+.complexity-table th {
+  width: 30%;
+}
+
+/* ============================================
+   RESPONSIVE TWEAKS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .visualizer-shell {
+    height: 220px;
+  }
+
+  .visualizer-bars {
+    gap: 1px;
+  }
+}
+
+@media (max-width: 576px) {
+  .visualizer-shell {
+    height: 200px;
+  }
+}
+
+/* ============================================
+   COPY BUTTON — FLOATS INSIDE CODE BLOCK
+   ============================================ */
+.copy-btn {
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  border: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: 0.2s ease-in-out;
+}
+
+.copy-btn:hover {
+  background: white;
+  border-color: #bfbfbf;
+}
+
+.copy-btn i {
+  font-size: 0.9rem;
+}
